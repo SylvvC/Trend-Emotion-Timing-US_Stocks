@@ -24,8 +24,12 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s  %(levelname)-7s  %(
 
 def main():
     parser = argparse.ArgumentParser(description="TET US Portfolio Optimizer")
-    parser.add_argument("--universe", default="dow30",
-                        choices=["dow30", "nasdaq100", "sp500tech", "energy"])
+    parser.add_argument("--universe", default="ai_all",
+                        choices=[
+                            "dow30", "nasdaq100", "sp500tech", "energy",
+                            "ai_upstream", "ai_midstream", "ai_downstream",
+                            "ai_all", "broad_tech",
+                        ])
     parser.add_argument("--benchmark", default=None)
     parser.add_argument("--min-trend", type=float, default=0.0,
                         help="Minimum anchored trend score to include in portfolio")
@@ -60,9 +64,9 @@ def main():
 
     if args.save:
         viz = TETVisualizer()
-        fig = viz.plot_portfolio(result.weights, result.anchored_trends,
-                                 result.volatilities, result.estimated_returns,
-                                 save_path=args.save)
+        viz.plot_portfolio(result.weights, result.anchored_trends,
+                           result.volatilities, result.estimated_returns,
+                           save_path=args.save)
         print(f"\nChart saved to {args.save}")
 
 

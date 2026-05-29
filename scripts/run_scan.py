@@ -27,8 +27,12 @@ logging.basicConfig(
 
 def main():
     parser = argparse.ArgumentParser(description="TET US Stock Scanner")
-    parser.add_argument("--universe", default="dow30",
-                        choices=["dow30", "nasdaq100", "sp500tech", "energy"],
+    parser.add_argument("--universe", default="ai_all",
+                        choices=[
+                            "dow30", "nasdaq100", "sp500tech", "energy",
+                            "ai_upstream", "ai_midstream", "ai_downstream",
+                            "ai_all", "broad_tech",
+                        ],
                         help="Stock universe to scan")
     parser.add_argument("--benchmark", default=None, help="Benchmark ticker (default SPY)")
     parser.add_argument("--refresh", action="store_true", help="Force re-download price data")
@@ -110,7 +114,12 @@ def _print_table(rows: list) -> None:
         vol = r.get("historical_volatility")
         er = r.get("estimated_return")
         sig = r.get("signal", "NEUTRAL")
-        color = "\033[92m" if "BUY" in sig else ("\033[91m" if "SELL" in sig else "")
+        if "BUY" in sig:
+            color = "\033[92m"
+        elif "SELL" in sig:
+            color = "\033[91m"
+        else:
+            color = ""
         reset = "\033[0m" if color else ""
         print(
             f"{i:>3}  {r['symbol']:6}  {color}{sig:12}{reset}  "
