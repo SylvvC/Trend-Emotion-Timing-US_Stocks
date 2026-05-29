@@ -1,0 +1,15 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  @apply bg-gray-950 text-gray-100 font-mono;
+}
+
+.card {
+  @apply bg-gray-900 border border-gray-700 rounded-xl p-4;
+}
+
+.badge-buy { @apply bg-green-900 text-green-300 text-xs font-bold px-2 py-0.5 rounded; }
+.badge-sell { @apply bg-red-900 text-red-300 text-xs font-bold px-2 py-0.5 rounded; }
+.badge-neutral { @apply bg-gray-800 text-gray-400 text-xs font-bold px-2 py-0.5 rounded; }
